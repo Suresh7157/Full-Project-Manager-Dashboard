@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Manager Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>PM Dashboard</h2>
+            <nav>
+                <button class="nav-btn active" data-section="overview">Overview</button>
+                <button class="nav-btn" data-section="tasks">Tasks</button>
+                <button class="nav-btn" data-section="constraints">Constraints</button>
+                <button class="nav-btn" data-section="analytics">Analytics</button>
+                <button class="nav-btn" data-section="storage">Storage</button>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header>
+                <h1 id="section-title">Project Overview</h1>
+                <div class="header-actions">
+                    <button id="exportBtn">Export Data</button>
+                    <button id="clearBtn">Clear All</button>
+                </div>
+            </header>
+
+            <section id="overview" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Tasks</h3>
+                        <p class="stat-value" id="totalTasks">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Completed</h3>
+                        <p class="stat-value" id="completedTasks">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>In Progress</h3>
+                        <p class="stat-value" id="inProgressTasks">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Budget Used</h3>
+                        <p class="stat-value" id="budgetUsed">0%</p>
+                    </div>
+                </div>
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <h3>Task Distribution</h3>
+                        <canvas id="taskChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Timeline Progress</h3>
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tasks" class="section">
+                <div class="task-controls">
+                    <input type="text" id="taskName" placeholder="Task name">
+                    <select id="taskPriority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <input type="date" id="taskDeadline">
+                    <button id="addTaskBtn">Add Task</button>
+                </div>
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="progress">In Progress</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <div id="taskList" class="task-list"></div>
+            </section>
+
+            <section id="constraints" class="section">
+                <div class="constraint-form">
+                    <h3>Project Constraints</h3>
+                    <div class="form-group">
+                        <label>Budget ($)</label>
+                        <input type="number" id="budgetInput" placeholder="Total budget">
+                        <input type="number" id="budgetSpent" placeholder="Amount spent">
+                    </div>
+                    <div class="form-group">
+                        <label>Timeline</label>
+                        <input type="date" id="startDate">
+                        <input type="date" id="endDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Team Size</label>
+                        <input type="number" id="teamSize" placeholder="Number of members">
+                    </div>
+                    <button id="saveConstraints">Save Constraints</button>
+                </div>
+                <div class="constraint-display">
+                    <h3>Current Constraints</h3>
+                    <div id="constraintInfo"></div>
+                </div>
+            </section>
+
+            <section id="analytics" class="section">
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Productivity Score</h3>
+                        <div class="score-circle" id="productivityScore">0</div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Completion Rate</h3>
+                        <canvas id="completionChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Priority Breakdown</h3>
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Resource Utilization</h3>
+                        <div class="progress-bars">
+                            <div class="progress-item">
+                                <span>Budget</span>
+                                <div class="progress-bar"><div class="progress-fill" id="budgetProgress"></div></div>
+                            </div>
+                            <div class="progress-item">
+                                <span>Time</span>
+                                <div class="progress-bar"><div class="progress-fill" id="timeProgress"></div></div>
+                            </div>
+                            <div class="progress-item">
+                                <span>Team</span>
+                                <div class="progress-bar"><div class="progress-fill" id="teamProgress"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="storage" class="section">
+                <div class="storage-info">
+                    <h3>Local Storage Usage</h3>
+                    <div class="storage-stats">
+                        <p>Tasks: <span id="taskStorage">0 KB</span></p>
+                        <p>Constraints: <span id="constraintStorage">0 KB</span></p>
+                        <p>Total: <span id="totalStorage">0 KB</span></p>
+                    </div>
+                </div>
+                <div class="storage-actions">
+                    <button id="backupBtn">Backup Data</button>
+                    <button id="restoreBtn">Restore Data</button>
+                    <input type="file" id="fileInput" accept=".json" style="display:none">
+                </div>
+                <div class="storage-log">
+                    <h3>Activity Log</h3>
+                    <div id="activityLog"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
